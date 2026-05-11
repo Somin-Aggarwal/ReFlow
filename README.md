@@ -60,9 +60,11 @@ The trained Stage 1 model is used to generate 80,000 (noise → image) pairs (8,
 
 ## Results
 
+Each grid is 10×10: rows = CIFAR-10 classes (airplane → truck), columns = independent samples. CFG scale 3.0.
+
 ### Flow Matching — Effect of Sampling Steps
 
-Generated with `cifar_flow/best_model.pt`, guidance scale 3.0.
+Generated with `cifar_flow/best_model.pt`.
 
 | Steps | Quality | Notes |
 |-------|---------|-------|
@@ -72,6 +74,23 @@ Generated with `cifar_flow/best_model.pt`, guidance scale 3.0.
 | 100   | Good    | Noticeable but minor artifacts |
 | 50    | Fair    | Visible degradation, class structure preserved |
 
+**1000 steps**
+![Flow Matching 1000 steps](assets/flow_1000steps.png)
+
+**500 steps**
+![Flow Matching 500 steps](assets/flow_500steps.png)
+
+**200 steps**
+![Flow Matching 200 steps](assets/flow_200steps.png)
+
+**100 steps**
+![Flow Matching 100 steps](assets/flow_100steps.png)
+
+**50 steps**
+![Flow Matching 50 steps](assets/flow_50steps.png)
+
+---
+
 ### 2RF vs Flow Matching at Equal Step Budget
 
 | Model | Steps | Quality |
@@ -80,7 +99,13 @@ Generated with `cifar_flow/best_model.pt`, guidance scale 3.0.
 | 2-Rectified Flow | 50 | Noticeably sharper — straight paths integrate cleanly |
 | 2-Rectified Flow | 10 | Good — fast generation with minimal quality loss |
 
-> Sample grids generated with `python gen_grid.py --all` — see `results/`.
+**Flow Matching @ 50 steps vs 2-Rectified Flow @ 50 steps**
+![Comparison: Flow vs 2RF at 50 steps](assets/compare_flow_vs_2rf_50steps.png)
+
+**2-Rectified Flow — 10 steps**
+![2RF 10 steps](assets/2rf_10steps.png)
+
+> Grids regenerated locally with `python gen_grid.py --all`.
 
 ---
 
